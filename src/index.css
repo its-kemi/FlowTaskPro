@@ -1,0 +1,119 @@
+﻿@import "tailwindcss";
+
+:root {
+  --background: #F0F8F3;
+  --sidebar: #F8FCF9;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-elevated: #E5F3EA;
+
+  --primary: #087F5B;
+  --primary-hover: #066B4D;
+  --accent: #07865E;
+  --accent-soft: #DDF3E7;
+
+  --text-primary: #193B2D;
+  --text-secondary: #71877A;
+
+  --border: #D8E9DE;
+  --danger: #DC6262;
+  --warning: #D99B28;
+  --success: #07865E;
+
+  --card-shadow: 0 8px 30px rgba(25, 100, 65, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Inter, sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, #DDF3E7 0, transparent 35%),
+    linear-gradient(135deg, #F5FAF6, #EDF7F0);
+  color: var(--text-primary);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ===== LUXURY EMERALD GLASS EFFECTS ===== */
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(224, 246, 233, 0.66)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 10px 35px rgba(16, 120, 75, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.65) 45%,
+    transparent 70%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.emerald-glow {
+  box-shadow:
+    0 0 12px rgba(16, 185, 129, 0.22),
+    0 0 28px rgba(16, 185, 129, 0.12);
+}
+
+.emerald-button {
+  background: linear-gradient(135deg, #10B981, #047857);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 5px 18px rgba(4, 120, 87, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.25s ease;
+}
+
+.emerald-button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 25px rgba(4, 120, 87, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-sidebar {
+  background: rgba(248, 252, 249, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(16, 185, 129, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .glass-card::before,
+  .emerald-button {
+    transition: none;
+  }
+}
+
